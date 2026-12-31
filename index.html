@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b42318'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23f6df9b' font-family='serif' font-weight='700'%3E%E9%9B%85%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#b42318">
+  <title>珠海市前山中学生物科组｜生物复习与限时练习</title>
+  <style>
+    :root{
+      --red:#b42318;
+      --deep-red:#8f1d14;
+      --gold:#d9a533;
+      --light-gold:#f6df9b;
+      --cream:#fffaf0;
+      --ink:#4b2b08;
+      --muted:#8a6a35;
+      --shadow:0 16px 38px rgba(126,68,8,.18);
+    }
+    *{box-sizing:border-box;}
+    html,body{margin:0;min-height:100%;}
+    body{
+      font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%,rgba(255,236,170,.95) 0,rgba(255,236,170,0) 31%),
+        radial-gradient(circle at 88% 12%,rgba(255,214,126,.72) 0,rgba(255,214,126,0) 28%),
+        linear-gradient(145deg,#fff8e8 0%,#ffe9b8 48%,#f8d47d 100%);
+      min-height:100vh;
+      padding:clamp(18px,4vw,42px) 16px 30px;
+    }
+    .page{width:min(1040px,100%);margin:0 auto;}
+    .hero{
+      position:relative;
+      text-align:center;
+      padding:clamp(22px,4vw,38px) 18px clamp(24px,4vw,34px);
+      border:2px solid rgba(217,165,51,.72);
+      border-radius:30px;
+      background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,248,229,.78));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero::before,.hero::after{
+      content:"";
+      position:absolute;
+      width:150px;height:150px;
+      border:2px solid rgba(180,35,24,.12);
+      border-radius:50%;
+      pointer-events:none;
+    }
+    .hero::before{left:-70px;top:-70px;}
+    .hero::after{right:-70px;bottom:-70px;}
+    .logo{
+      width:clamp(68px,10vw,88px);
+      height:auto;
+      margin:0 auto 12px;
+      display:block;
+      filter:drop-shadow(0 6px 12px rgba(126,68,8,.18));
+    }
+    .school{
+      margin:0;
+      font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+      font-size:clamp(18px,3.2vw,28px);
+      font-weight:800;
+      letter-spacing:.12em;
+      color:var(--deep-red);
+      line-height:1.35;
+    }
+    h1{
+      margin:10px 0 0;
+      font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+      font-size:clamp(30px,6.2vw,54px);
+      line-height:1.18;
+      font-weight:900;
+      letter-spacing:.08em;
+      background:none;
+      -webkit-background-clip:border-box;
+      background-clip:border-box;
+      color:#9f2418;
+      text-shadow:0 2px 0 rgba(255,255,255,.78),0 5px 14px rgba(126,68,8,.18);
+    }
+    .tip{
+      margin:16px 0 0;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 18px;
+      border-radius:999px;
+      background:rgba(180,35,24,.08);
+      border:1px solid rgba(180,35,24,.22);
+      color:#7a2418;
+      font-size:clamp(14px,2.4vw,17px);
+      font-weight:700;
+      letter-spacing:.04em;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:clamp(14px,2.4vw,24px);
+      margin-top:clamp(20px,3.5vw,30px);
+    }
+    .card{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      min-height:132px;
+      padding:clamp(20px,3vw,28px);
+      border-radius:24px;
+      text-decoration:none;
+      color:var(--ink);
+      background:linear-gradient(145deg,#fffdf7 0%,#fff3d4 100%);
+      border:2px solid rgba(217,165,51,.78);
+      box-shadow:0 12px 28px rgba(126,68,8,.14);
+      transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      left:0;top:0;bottom:0;
+      width:8px;
+      background:linear-gradient(180deg,#e23b2e,#b42318);
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      right:-42px;top:-42px;
+      width:118px;height:118px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(217,165,51,.22),rgba(217,165,51,0) 70%);
+    }
+    .card:hover,.card:focus-visible{
+      transform:translateY(-4px);
+      border-color:var(--red);
+      box-shadow:0 18px 36px rgba(126,68,8,.22);
+      outline:none;
+    }
+    .card:active{transform:translateY(-1px);}
+    .grade{
+      position:relative;
+      z-index:1;
+      font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+      font-size:clamp(24px,4.4vw,36px);
+      font-weight:900;
+      letter-spacing:.06em;
+      color:#7a2418;
+      line-height:1.25;
+    }
+    .grade small{
+      display:block;
+      margin-top:7px;
+      font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+      font-size:clamp(13px,2.2vw,16px);
+      font-weight:700;
+      color:var(--muted);
+      letter-spacing:.12em;
+    }
+    .enter{
+      position:relative;
+      z-index:1;
+      flex:0 0 auto;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:86px;
+      min-height:44px;
+      padding:0 18px;
+      border-radius:999px;
+      color:#fff;
+      font-size:16px;
+      font-weight:800;
+      letter-spacing:.08em;
+      background:linear-gradient(180deg,#e23b2e,#b42318);
+      box-shadow:0 8px 18px rgba(180,35,24,.28),inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .footer{
+      margin-top:24px;
+      text-align:center;
+      color:rgba(91,55,10,.72);
+      font-size:13px;
+      line-height:1.7;
+    }
+    @media (max-width:680px){
+      body{padding:14px 12px 24px;}
+      .hero{border-radius:24px;padding:22px 14px 20px;}
+      .grid{grid-template-columns:1fr;gap:13px;}
+      .card{min-height:108px;padding:18px 16px 18px 22px;border-radius:20px;}
+      .enter{min-width:76px;min-height:42px;padding:0 14px;font-size:15px;}
+      .grade{font-size:25px;}
+    }
+    @media (max-width:360px){
+      .card{gap:10px;padding-left:19px;}
+      .grade{font-size:22px;}
+      .grade small{font-size:12px;}
+      .enter{min-width:68px;padding:0 12px;}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <img class="logo" src="assets/school-logo.webp" alt="珠海市前山中学学校校徽">
+      <p class="school">珠海市前山中学生物科组</p>
+      <h1>生物复习与限时练习</h1>
+      <p class="tip">请选择年级进入练习</p>
+    </section>
+
+    <nav class="grid" aria-label="年级选择">
+      <a class="card" href="grade7-up.html">
+        <span class="grade">七年级上册<small>进入复习练习</small></span>
+        <span class="enter">进入 →</span>
+      </a>
+      <a class="card" href="grade7-down.html">
+        <span class="grade">七年级下册<small>进入复习练习</small></span>
+        <span class="enter">进入 →</span>
+      </a>
+      <a class="card" href="grade8-up.html">
+        <span class="grade">八年级上册<small>进入复习练习</small></span>
+        <span class="enter">进入 →</span>
+      </a>
+      <a class="card" href="grade8-down.html">
+        <span class="grade">八年级下册<small>进入复习练习</small></span>
+        <span class="enter">进入 →</span>
+      </a>
+    </nav>
+
+    <footer class="footer">
+      建议使用手机或电脑浏览器打开；练习进度保存在当前浏览器中。
+    </footer>
+  </main>
+</body>
+</html>
